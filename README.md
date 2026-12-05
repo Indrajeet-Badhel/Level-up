@@ -15,4 +15,3 @@ The APK installer checks that updates have the same package name and signing cer
 The manual build script uses the Android SDK and JDK paths defined in `build-manual.ps1`; adjust them for your machine. It requires the existing signing keystore at `build-manual/debug.keystore`. This file is ignored by Git and must be backed up separately. Run `powershell -ExecutionPolicy Bypass -File .\build-manual.ps1`. The generated APK is `build-manual/LevelUp.apk`.
 
 The update endpoint and installer require a network connection; all other app features operate offline. No salary or placement outcome is guaranteed.
-

@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.levelup.study'
+    compileSdk 36
+    defaultConfig { applicationId 'com.levelup.study'; minSdk 23; targetSdk 28; versionCode 1; versionName '1.0' }
+}

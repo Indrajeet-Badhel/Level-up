@@ -1,0 +1,18 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('app/src/main/assets/index.html','utf8');
+const script=html.split('<script>')[1].split('</script>')[0];
+const coach=fs.readFileSync('app/src/main/assets/coach.js','utf8');
+let els={};const document={querySelectorAll:()=>[],getElementById:id=>els[id]||(els[id]={innerHTML:'',value:'',classList:{add(){}}})};
+let stored='';const localStorage={getItem:()=>stored||null,setItem:(key,val)=>stored=val};
+const ctx=vm.createContext({document,localStorage,window:{scrollTo(){}},alert(){},console});
+vm.runInContext(script+'\n'+coach,ctx);
+assert(els.app.innerHTML.includes('Aptitude:'));
+vm.runInContext("page='roadmap';track='Aptitude';render()",ctx);assert(els.app.innerHTML.includes('Divisibility'));
+vm.runInContext("page='log';render()",ctx);assert(els.app.innerHTML.includes('Aptitude questions attempted'));
+Object.assign(els,{date:{value:'2026-12-05'},qs:{value:'3'},apt:{value:'5'},correct:{value:'4'},hrs:{value:'8'},reflection:{value:'practice'}});
+vm.runInContext('saveDaily()',ctx);assert.equal(JSON.parse(stored).logs['2026-12-05'].apt,5);
+Object.assign(els,{title:{value:'Array problem'},kind:{value:'DSA'},mistake:{value:'Boundary case'},due:{value:'2026-12-05'}});
+vm.runInContext('addRecord()',ctx);assert.equal(JSON.parse(stored).records.length,1);
+vm.runInContext("page='home';render()",ctx);assert(els.app.innerHTML.includes('Array problem'));
+vm.runInContext("reviewRecord(state.records[0].id)",ctx);assert.equal(JSON.parse(stored).records[0].reviewed,true);
+console.log('Passed: home, aptitude syllabus, daily logging, review queue and persistence.');
